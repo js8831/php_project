@@ -25,6 +25,8 @@ class UserCtrl
             $this->showSignUp();
         } else if ($action === 'adduser') {
             $this->signUp();
+        } else if ($action === 'connexion') {
+            $this->signIn();
         } else {
             header('Location: index.php');
             exit();
@@ -41,7 +43,7 @@ class UserCtrl
     private function signUp(): void
     {
         $email = filter_input(INPUT_POST, 'email');
-        $password = filter_input(INPUT_POST, 'pswrd');
+        $password = filter_input(INPUT_POST, 'password');
         $pseudo = filter_input(INPUT_POST, 'pseudo');
 
         $email = is_string($email) ? trim($email) : '';
@@ -49,7 +51,48 @@ class UserCtrl
         $password = is_string($password) ? ($password) : '';
 
         if (empty($email) || empty($password) || empty($pseudo)) {
-            $this->msgError('Veuillez remplir tous les champs');
+            $this->msgError = 'Veuillez remplir tous les champs';
+        } else {
+            $userEmail = $this->userModel->getUserByEmail($email);
+            $userPseudo = $this->userModel->getUserByPseudo($pseudo);
+
+            if ($userEmail === null || $userPseudo === null) {
+                $this->msgError = "Impossible de vérifier votre compte";
+            } else if ($userEmail || $userPseudo) {
+                $this->msgError = "Un utilisateur existe déjà avec ce pseudo ou cet email";
+            } else {
+                $pswrd = password_hash($password, PASSWORD_DEFAULT);
+                $userId = $this->userModel->addUser($email, $pswrd, $pseudo);
+
+                var_dump($userId);
+
+                if ($userId !== false) {
+                    $_SESSION["user"] = [
+                        "id" => $userId,
+                        "pseudo" => $pseudo,
+                        "isAdmin" => false,
+                    ];
+                    header("Location: index.php");
+                    exit();
+                }
+                $this->msgError = "Impossible d'ajouter l'utilisateur";
+            }
+        }
+        require_once 'src/view/signup.php';
+    }
+
+    private function signIn(): void
+    {
+        $email = filter_input(INPUT_POST, 'email');
+        $password = filter_input(INPUT_POST, 'password');
+
+        $email = is_string($email) ? trim($email) : '';
+        $password = is_string($password) ? trim($password) : '';
+        if (empty($email) || ($password)) {
+            $this->msgError = 'Veuillez remplir tous les champs';
+        } else {
+
+            $userIdConnect = $this->userModel->selectUser($email, $password);
         }
     }
 }
