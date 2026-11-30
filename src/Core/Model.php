@@ -10,6 +10,11 @@ abstract class Model
 
     protected string $table;
 
+    public function __construct()
+    {
+        $this->pdo = Database::getConnexion();
+    }
+
     public function getAll(): array|false|null
     {
         try {

@@ -12,7 +12,7 @@ class Database
         if (self::$pdo === null) {
             try {
                 self::$pdo = new PDO(
-                    "mysql:host=localhosr;dbname=netflux",
+                    "mysql:host=localhost;dbname=netflux",
                     "root",
                     "",
                     [
@@ -24,5 +24,6 @@ class Database
                 die("Echec connexion BDD" . $e->getMessage());
             }
         };
+        return self::$pdo;
     }
 }

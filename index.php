@@ -6,12 +6,16 @@ declare(strict_types=1);
 // Pour utiliser les sessions
 session_start();
 
+// Appel des fichiers necessaires
+require_once 'src/Core/Database.php';
+require_once 'src/Core/Model.php';
 require_once 'src/Controller/CategoryCtrl.php';
 require_once 'src/Controller/MovieCtrl.php';
 require_once 'src/Controller/UserCtrl.php';
 require_once 'src/Model/CategoryModel.php';
 require_once 'src/Model/MovieModel.php';
 require_once 'src/Model/UserModel.php';
+
 
 // Pour recupérer un paramètre comme la superglobale $_GET
 $page = filter_input(INPUT_GET, 'page');
