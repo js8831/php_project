@@ -13,7 +13,7 @@ require_once "src/view/partial/_alert.php";
         <input type="hidden" name="page" value="movie">
 
         <div class="input-group">
-            <input type="text" name="search" class="form-control" placeholder="Titre du film">
+            <input type="text" name="search" class="form-control" value="<?= htmlspecialchars($this->search) ?>" placeholder="Titre du film">
             <span class="input-group-btn">
                 <button class="btn btn-primary" type="submit">Rechercher</button>
             </span>
@@ -35,7 +35,10 @@ require_once "src/view/partial/_alert.php";
                 <div class="card-body">
                     <h5 class="card-title"><?= htmlspecialchars($movie['Title']) ?></h5>
                     <p class="card-text"><?= htmlspecialchars($movie['Year']) ?></p>
-                    <a href="#" class="btn btn-primary">Ajouter</a>
+                    <form action="index.php?page=movie&action=addMovie" method="post">
+                        <input type="hidden" name="imdbID" value="<?= htmlspecialchars($movie['imdbID']) ?>">
+                        <button type="submit" class="btn btn-primary">Ajouter</button>
+                    </form>
                 </div>
             </div>
         <?php } ?>
