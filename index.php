@@ -15,6 +15,7 @@ require_once 'src/Controller/UserCtrl.php';
 require_once 'src/Model/CategoryModel.php';
 require_once 'src/Model/MovieModel.php';
 require_once 'src/Model/UserModel.php';
+require_once 'src/Service/OmdbService.php';
 
 
 // Pour recupérer un paramètre comme la superglobale $_GET

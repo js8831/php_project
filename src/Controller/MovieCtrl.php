@@ -14,6 +14,14 @@ class MovieCtrl
     private MovieModel $movieModel;
 
 
+    private OmdbService $omdbService;
+
+
+    private string $search = "";
+
+    private array $searchResult = [];
+
+
     public function __construct()
     {
         $this->movieModel = new MovieModel();
@@ -27,11 +35,39 @@ class MovieCtrl
         }
 
         $action = filter_input(INPUT_GET, "action");
+
         if ($action === "getallmovies") {
             $this->showList();
+        } else if ($action === "addMovie") {
+            $this->showAddMovie();
         }
     }
+
+    private function showAddMovie(): void
+    {
+        $this->searchOmdb();
+        require_once 'src/view/addMovie.php';
+    }
+
+    private function searchOmdb(): void
+    {
+        $search = filter_input(INPUT_GET, 'search');
+        $this->search = is_string($search) ? trim($search) : '';
+
+        if ($this->search === '') {
+            return;
+        }
+
+        $this->omdbService = new OmdbService();
+        $this->searchResult = $this->omdbService->search($this->search);
+
+        if (empty($this->searchResult)) {
+            $this->msgError = "Aucun film trouvé pour : $this->search";
+        }
+    }
+
     private function showList(): void
+
     {
         // Methode du parent (Model) getAll hérité par l'enfant (movieModel)
         $movies = $this->movieModel->getAll();

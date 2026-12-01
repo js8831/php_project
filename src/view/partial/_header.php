@@ -10,7 +10,7 @@
                     <a class="nav-link" href="index.php">Home <span class="sr-only">(current)</span></a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="add.php">Ajouter</a>
+                    <a class="nav-link" href="index.php?page=movie&action=addMovie">Ajouter</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="index.php?page=movie&action=getallmovies">Liste</a>
