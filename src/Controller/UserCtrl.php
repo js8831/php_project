@@ -10,7 +10,7 @@ class UserCtrl
     private string|null $msgSuccess = null;
 
     private UserModel $userModel;
-    // a l'instanciation de UserCtrl on instancie auto UserModel
+    // a l'instanciation de UserCtrl on instancie auto UserModel grace à cette methode magique (__)
     public function __construct()
     {
         $this->userModel = new UserModel();
@@ -114,7 +114,7 @@ class UserCtrl
                     "pseudo" => $user["user_pseudo"],
                     "is_admin" => false,
                 ];
-                header("Location: index.php");
+                header("Location: index.php?page=movie&action=getallmovies");
                 exit();
             }
         }

@@ -7,8 +7,8 @@ if ($this->msgError) { ?>
 <?php }
 
 if ($this->msgSuccess) { ?>
-    <div class="alert alert-succes" role="alert">
-        <?= $this->msgSucces ?>
+    <div class="alert alert-success" role="alert">
+        <?= $this->msgSuccess ?>
     </div>
 
 <?php } ?>

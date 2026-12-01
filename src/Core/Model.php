@@ -18,10 +18,9 @@ abstract class Model
     public function getAll(): array|false|null
     {
         try {
-            $request = $this->pdo->query("SELECT * FROM" . $this->table);
+            $request = $this->pdo->query("SELECT * FROM " . $this->table);
             return $request->fetchAll();
         } catch (PDOException $e) {
-
             return null;
         }
     }

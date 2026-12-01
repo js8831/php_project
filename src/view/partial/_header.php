@@ -13,7 +13,7 @@
                     <a class="nav-link" href="add.php">Ajouter</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="list.php">Liste</a>
+                    <a class="nav-link" href="index.php?page=movie&action=getallmovies">Liste</a>
                 </li>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
