@@ -40,7 +40,7 @@ foreach ($route as $routeValue => $className) {
         break;
     }
 }
-
+// normalement mettre une redirection page 404 ? 
 if ($controller === null) {
     $controller = new MovieCtrl();
     $controller->manage();

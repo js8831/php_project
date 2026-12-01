@@ -25,7 +25,7 @@ class UserCtrl
             $this->showSignUp();
         } else if ($action === 'adduser') {
             $this->signUp();
-        } else if ($action === 'connexion') {
+        } else if ($action === 'getuser') {
             $this->signIn();
         } else {
             header('Location: index.php');
@@ -87,12 +87,27 @@ class UserCtrl
         $password = filter_input(INPUT_POST, 'password');
 
         $email = is_string($email) ? trim($email) : '';
-        $password = is_string($password) ? trim($password) : '';
-        if (empty($email) || ($password)) {
+        $password = is_string($password) ? $password : '';
+        if (empty($email) || empty($password)) {
             $this->msgError = 'Veuillez remplir tous les champs';
         } else {
 
-            $userIdConnect = $this->userModel->selectUser($email, $password);
+            $user = $this->userModel->getUserByEmail($email);
+
+            if ($user === null) {
+                $this->msgError = 'Impossible de verifier votre compte';
+            } else if (!$user || !password_verify($password, $user['user_pswrd'])) {
+                $this->msgError = "Email ou mot de passe incorrect";
+            } else {
+                $_SESSION["user"] = [
+                    "id" => $user["user_id"],
+                    "pseudo" => $user["user_pseudo"],
+                    "is_admin" => false,
+                ];
+                header("Location: index.php");
+                exit();
+            }
         }
+        require_once 'src/view/signin.php';
     }
 }

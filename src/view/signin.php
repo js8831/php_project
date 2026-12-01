@@ -7,7 +7,7 @@ require_once "src/view/partial/_alert.php";
 
 <div class="container">
     <h1>Connexion</h1>
-    <form action="" method="post">
+    <form action="index.php?page=user&action=getuser" method="post">
 
         <div class="form-group">
             <label for="email">Email</label>

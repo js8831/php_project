@@ -48,6 +48,4 @@ class UserModel extends Model
             return false;
         }
     }
-
-    public function selectUser(string $email, string $password): array|false|null {}
 }
