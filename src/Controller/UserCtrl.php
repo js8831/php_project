@@ -27,10 +27,20 @@ class UserCtrl
             $this->signUp();
         } else if ($action === 'getuser') {
             $this->signIn();
+        } else if ($action === 'logout') {
+            $this->logout();
         } else {
             header('Location: index.php');
             exit();
         }
+    }
+
+    private function logout(): void
+    {
+        $_SESSION = [];
+        session_destroy();
+        header('Location: index.php');
+        exit();
     }
     private function showSignIn(): void
     {

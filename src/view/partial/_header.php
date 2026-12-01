@@ -24,7 +24,7 @@
                             <a class="dropdown-item" href="index.php?page=user&action=signin.php">Connexion</a>
                             <a class="dropdown-item" href="index.php?page=user&action=signup.php">Création de compte</a>
                         <?php } else { ?>
-                            <a class="dropdown-item" href="index.php?page=user&action=logout=true">Déconnexion</a>
+                            <a class="dropdown-item" href="index.php?page=user&action=logout">Déconnexion</a>
                         <?php } ?>
                     </div>
                 </li>
