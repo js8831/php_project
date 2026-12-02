@@ -1,0 +1,369 @@
+/* ==================================================
+   NETFLUX - Thème sombre pour Bootstrap 4
+   ================================================== */
+
+/* ==================================================
+   1. VARIABLES ET STYLES GÉNÉRAUX
+   ================================================== */
+
+/* Palette de couleurs */
+:root {
+  --red: #e50914;
+  --background: #141414;
+  --surface: #222;
+  --muted: #b3b3b3;
+}
+
+/* Style général de la page */
+body {
+  background: var(--background);
+  color: #f5f5f5;
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+/* Liens */
+a {
+  color: #ff626a;
+}
+
+a:hover {
+  color: #fff;
+}
+
+/* ==================================================
+   2. BARRE DE NAVIGATION
+   ================================================== */
+
+/* Fond et espacement de la navigation */
+.navbar.bg-light {
+  background: #080808 !important;
+  padding: 18px 4%;
+}
+
+/* Logo Netflux */
+.navbar-light .navbar-brand {
+  color: var(--red);
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.navbar-light .navbar-brand:hover,
+.navbar-light .navbar-brand:focus {
+  color: #ff3943;
+}
+
+/* Liens de navigation */
+.navbar-light .navbar-nav .nav-link,
+.navbar-light .navbar-nav .active > .nav-link {
+  color: #ddd;
+}
+
+.navbar-light .navbar-nav .nav-link:hover,
+.navbar-light .navbar-nav .nav-link:focus {
+  color: #fff;
+}
+
+.navbar-light .navbar-nav .nav-link.disabled {
+  color: #999;
+}
+
+/* Bouton du menu mobile */
+.navbar-light .navbar-toggler {
+  border-color: #777;
+}
+
+.navbar-light .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+/* Menu déroulant */
+.dropdown-menu {
+  background: var(--surface);
+  border: 1px solid #444;
+}
+
+.dropdown-item {
+  color: #eee;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background: #333;
+  color: #fff;
+}
+
+/* ==================================================
+   3. CONTENEURS ET TITRES
+   ================================================== */
+
+/* Conteneur principal */
+.container {
+  max-width: 1280px;
+  padding: 30px 24px;
+}
+
+/* Titres principaux */
+h1 {
+  font-weight: 800;
+  font-size: clamp(26px, 4vw, 40px);
+  margin-bottom: 28px;
+}
+
+/* Titres secondaires */
+h2 {
+  font-size: 24px;
+  margin: 24px 0 16px;
+}
+
+/* ==================================================
+   4. CATALOGUE ET CARTES DES FILMS
+   ================================================== */
+
+/* Grille des films et des résultats OMDB */
+main.container > div:has(> .card),
+body .row:has(> .card) {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 240px));
+  justify-content: center !important;
+  gap: 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 12px;
+}
+
+/* Apparence générale des cartes */
+.card {
+  width: 100% !important;
+  background: var(--surface);
+  color: #fff;
+  border: 1px solid #333;
+  border-radius: 9px;
+  overflow: hidden;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+/* Animation au survol */
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 24px #0009;
+}
+
+/* Affiches des films : ratio 2/3 sans déformation */
+.card-img-top {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+  background: #292929;
+}
+
+/* Contenu des cartes */
+.card-body {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+}
+
+/* Titre du film */
+.card-title {
+  font-weight: 700;
+}
+
+/* Résumé limité à trois lignes */
+.card-text {
+  color: var(--muted);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Alignement des boutons en bas des cartes */
+.card-body > .btn,
+.card-body > form {
+  margin-top: auto;
+}
+
+.card-body > form .btn {
+  width: 100%;
+}
+
+/* ==================================================
+   5. BOUTONS
+   ================================================== */
+
+/* Couleurs des boutons principaux */
+.btn-primary,
+.btn-outline-success {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+
+/* Survol et focus des boutons */
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-outline-success:hover,
+.btn-outline-success:focus {
+  background: #b80710;
+  border-color: #b80710;
+  color: #fff;
+}
+
+/* Apparence commune des boutons */
+.btn {
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+/* ==================================================
+   6. FORMULAIRES
+   ================================================== */
+
+/* Champs de saisie */
+.form-control {
+  background: #292929;
+  border: 1px solid #555;
+  color: #fff;
+}
+
+/* Champs de saisie actifs */
+.form-control:focus {
+  background: #333;
+  color: #fff;
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px #e5091433;
+}
+
+/* Texte indicatif des champs */
+.form-control::placeholder {
+  color: #aaa;
+}
+
+/* Options des listes déroulantes */
+.form-control option {
+  background: #292929;
+  color: #fff;
+}
+
+/* Libellés des formulaires */
+label {
+  font-weight: 600;
+}
+
+/* ==================================================
+   7. FICHE DÉTAILLÉE D'UN FILM
+   ================================================== */
+
+/* Affiche du film */
+.wrapper_img img,
+main > img {
+  display: block;
+  max-width: 100%;
+  width: 300px;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+/* Informations et résumé */
+main p {
+  line-height: 1.65;
+}
+
+/* Bande-annonce : format 16/9 */
+iframe {
+  display: block;
+  width: 100%;
+  max-width: 850px;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border: 0;
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+/* ==================================================
+   8. ALERTES
+   ================================================== */
+
+/* Apparence générale des alertes */
+.alert {
+  border-radius: 6px;
+}
+
+/* Messages de succès sur fond vert sombre */
+.alert-success {
+  background-color: #12301d;
+  border-left-color: #2ecc71;
+  color: #b9f0cd;
+}
+
+/* ==================================================
+   9. ACCESSIBILITÉ
+   ================================================== */
+
+/* Indicateur de focus pour la navigation au clavier */
+:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ==================================================
+   10. ADAPTATIONS RESPONSIVE ET PRÉFÉRENCES
+   ================================================== */
+
+/* Écrans mobiles : largeur maximale de 576 px */
+@media (max-width: 576px) {
+  /* Réduction des marges intérieures */
+  .container {
+    padding: 20px 14px;
+  }
+
+  /* Affichage des films sur deux colonnes */
+  main.container > div:has(> .card),
+  body .row:has(> .card) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 0;
+  }
+
+  /* Adaptation du contenu des cartes */
+  .card-body {
+    padding: 12px;
+  }
+
+  .card-title {
+    font-size: 16px;
+  }
+
+  .card-text {
+    font-size: 13px;
+  }
+}
+
+/* Accessibilité : réduction des animations */
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}
+
+/* Très petits écrans : largeur maximale de 360 px */
+@media (max-width: 360px) {
+  /* Affichage des films sur une seule colonne */
+  main.container > div:has(> .card),
+  body .row:has(> .card) {
+    grid-template-columns: minmax(0, 240px);
+  }
+}
