@@ -4,7 +4,8 @@ class OmdbService
     private string $apiKey;
     public function __construct()
     {
-        $this->apiKey = "5224b121";
+        $config = require 'config/omdb.php';
+        $this->apiKey = $config['apiKey'];
     }
     public function search(string $title): array
     {
