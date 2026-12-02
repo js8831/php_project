@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-class UserCtrl
+class UserCtrl implements ControllerInterface
 {
 
     private string|null $msgError = null;

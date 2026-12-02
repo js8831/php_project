@@ -7,6 +7,7 @@ declare(strict_types=1);
 session_start();
 
 // Appel des fichiers necessaires
+require_once 'src/Core/ControllerInterface.php';
 require_once 'src/Core/Database.php';
 require_once 'src/Core/Model.php';
 require_once 'src/Controller/CategoryCtrl.php';

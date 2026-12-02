@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-class MovieCtrl
+class MovieCtrl implements ControllerInterface
 {
 
     private array $omdbGenres = [
@@ -23,6 +23,9 @@ class MovieCtrl
     private string|null $msgSuccess = null;
 
     private array $movies = [];
+
+    private array $movie = [];
+
 
     private MovieModel $movieModel;
 
@@ -56,6 +59,8 @@ class MovieCtrl
             $this->showList();
         } else if ($action === "addMovie") {
             $this->showAddMovie();
+        } else if ($action === "showMovieDetails") {
+            $this->showMovieDetails();
         }
     }
 
@@ -88,15 +93,28 @@ class MovieCtrl
 
         $movie = $this->omdbService->getMovie($imdbId);
 
-        var_dump($movie);
-
         if ($movie === null) {
             $this->msgError = 'Ce film est introuvable sur Omdb';
             return;
         }
-        $this->findCategory($movie['genres']);
-    }
 
+        $category = $this->findCategory($movie['genres']);
+
+        $added = $this->movieModel->addMovie(
+            $movie['title'],
+            $movie['summary'],
+            $movie['year'],
+            $movie['time'],
+            $movie['picture'],
+            $category['category_id'] ?? null
+        );
+
+        if ($added) {
+            $this->msgSuccess = "Film " . $movie['title'] . " ajouté" . ($category ? " dans la catégorie " . $category['category_name'] : ", sans categorie.");
+        } else {
+            $this->msgError =  "Le film" . $movie["title"] . "n'a pas pu être enregistré.";
+        }
+    }
     private function findCategory(array $genres): array|null
     {
         foreach ($genres as $genre) {
@@ -142,5 +160,30 @@ class MovieCtrl
             $this->msgSuccess = "Il y a $nbrMovies film" . ($nbrMovies > 1 ? "s" : "");
         }
         require_once 'src/view/list.php';
+    }
+
+    public function showMovieDetails(): void
+    {
+        // Méthode qui recupère l'id et contrôle s'il est valide puis appel la méthode dans le modele qui fait la requete SQL 
+        $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+        if ($id === null) {
+            $this->msgError = 'Aucun identifiant de film renseigné';
+        } else if ($id === false || $id < 1) {
+            $this->msgError = 'Identifiant de film invalide';
+        } else {
+            $movie = $this->movieModel->getMovieById($id);
+
+            // Ensuite si les validations sont passées, on contrôle que la variable movie contient bien une valeur
+            if ($movie === null) {
+                $this->msgError = 'Film introuvable';
+            } else if ($movie === false) {
+                $this->msgError = 'Film introuvable';
+            } else {
+                $this->movie = $movie;
+            }
+        }
+
+        // Si toutes les validations sont passées (le ctrl et le model renvoyé) on intègre la vue
+        require_once 'src/view/details.php';
     }
 }
